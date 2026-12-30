@@ -78,14 +78,14 @@ __attribute__((noinline)) void triggerSignalInternal(int sig) {
 extern "C" {
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeNullDeref(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeNullDeref(
     JNIEnv*, jobject
 ) {
     triggerNullDerefInternal();
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeAbort(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeAbort(
     JNIEnv* env, jobject, jstring message
 ) {
     const char* raw = message != nullptr ? env->GetStringUTFChars(message, nullptr) : nullptr;
@@ -103,7 +103,7 @@ Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeAbort(
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeStackOverflow(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeStackOverflow(
     JNIEnv*, jobject
 ) {
     LOGE("Triggering native stack overflow");
@@ -112,14 +112,14 @@ Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeStackOverflow(
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeIllegalInstruction(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeIllegalInstruction(
     JNIEnv*, jobject
 ) {
     triggerTrapInternal();
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeDivByZero(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeDivByZero(
     JNIEnv*, jobject
 ) {
     volatile int result = triggerDivByZeroInternal();
@@ -127,14 +127,14 @@ Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeDivByZero(
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeUseAfterFree(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeUseAfterFree(
     JNIEnv*, jobject
 ) {
     triggerUseAfterFreeInternal();
 }
 
 JNIEXPORT void JNICALL
-Java_com_example_myapplication_crashlab_NativeCrashBridge_nativeRaiseSignal(
+Java_com_xypher_crashtimeline_crashlab_NativeCrashBridge_nativeRaiseSignal(
     JNIEnv*, jobject, jint signal
 ) {
     triggerSignalInternal(static_cast<int>(signal));

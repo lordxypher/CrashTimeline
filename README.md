@@ -45,8 +45,8 @@ Accessible from the flask icon in the top bar. Single 3-step flow: **Target App 
 
 | Flavor | Application ID | Permissions & Scope |
 | --- | --- | --- |
-| **`full`** *(GitHub / F-Droid)* | `com.example.myapplication.full` | Live `DropBoxManager`, cross-app `ExitInfo`, `logcat -b crash`, `bugreport.zip` import, **Crash Lab** (Kotlin + C++ NDK), and **Shizuku** (`13.1.5`) + Root `su` integration |
-| **`play`** *(reference)* | `com.example.myapplication` | Zero restricted permissions, no Crash Lab, no `libcrashlab.so`, no Shizuku; `bugreport.zip`/log import + own-app `ExitInfo` |
+| **`full`** *(GitHub / F-Droid)* | `com.xypher.crashtimeline.full` | Live `DropBoxManager`, cross-app `ExitInfo`, `logcat -b crash`, `bugreport.zip` import, **Crash Lab** (Kotlin + C++ NDK), and **Shizuku** (`13.1.5`) + Root `su` integration |
+| **`play`** *(reference)* | `com.xypher.crashtimeline` | Zero restricted permissions, no Crash Lab, no `libcrashlab.so`, no Shizuku; `bugreport.zip`/log import + own-app `ExitInfo` |
 
 Both flavors can be installed side-by-side on the same device.
 
@@ -74,11 +74,11 @@ Replace `adb` with your SDK path (e.g., `D:\AndSDK\platform-tools\adb.exe`) if `
 
 ```powershell
 adb install -r app\build\outputs\apk\full\debug\app-full-debug.apk
-adb shell pm grant com.example.myapplication.full android.permission.READ_LOGS
-adb shell pm grant com.example.myapplication.full android.permission.DUMP
-adb shell pm grant com.example.myapplication.full android.permission.READ_DROPBOX_DATA
-adb shell appops set com.example.myapplication.full GET_USAGE_STATS allow
-adb shell am start -n com.example.myapplication.full/com.example.myapplication.MainActivity
+adb shell pm grant com.xypher.crashtimeline.full android.permission.READ_LOGS
+adb shell pm grant com.xypher.crashtimeline.full android.permission.DUMP
+adb shell pm grant com.xypher.crashtimeline.full android.permission.READ_DROPBOX_DATA
+adb shell appops set com.xypher.crashtimeline.full GET_USAGE_STATS allow
+adb shell am start -n com.xypher.crashtimeline.full/com.xypher.crashtimeline.MainActivity
 ```
 
 > **Android 13–17 note:** On first launch after granting `READ_LOGS`, Android displays a one-time confirmation dialog (*"Allow Crash Timeline Full to access all device logs?"*). Tap **Allow one-time access**; the app refreshes automatically on resume. If live `DropBoxManager` is denied on a device build without `READ_DROPBOX_DATA`, import a `bugreport.zip` to view DropBox entries, ANR traces, and tombstones.
